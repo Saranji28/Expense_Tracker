@@ -36,146 +36,55 @@ st.set_page_config(
     layout="wide"
 )
 
-st.markdown("""
-<style>
+from streamlit_option_menu import option_menu
 
-/* Main application */
+st.markdown("<div style='height:20px'></div>",
+            unsafe_allow_html=True)
 
-.stApp {
-    background-color: #f5f7fb;
-    color: #172033;
-}
+menu = option_menu(
+    menu_title=None,
 
-/* Responsive content area */
+    options=[
+        "Dashboard",
+        "Add Expense",
+        "View Expenses",
+        "Budget Settings"
+    ],
 
-.block-container {
-    width: 100%;
-    max-width: 1400px;
-    padding: 1.5rem 1.5rem 4rem;
-    margin: auto;
-    box-sizing: border-box;
-}
+    icons=[
+        "speedometer2",
+        "plus-circle",
+        "receipt",
+        "gear"
+    ],
 
-/* Prevent oversized content */
+    orientation="horizontal",
 
-.block-container * {
-    box-sizing: border-box;
-}
+    default_index=0,
 
-/* Dashboard headings */
+    styles={
+        "container": {
+            "padding": "10px",
+            "margin-top": "15px",
+            "margin-bottom": "20px",
+            "background-color": "#ffffff",
+            "border-radius": "12px"
+        },
 
-.dashboard-title {
-    font-size: clamp(24px, 4vw, 34px);
-    font-weight: 750;
-    color: #172033;
-}
+        "nav-link": {
+            "font-size": "14px",
+            "padding": "12px 16px",
+            "border-radius": "8px",
+            "margin": "2px"
+        },
 
-.dashboard-subtitle {
-    font-size: 14px;
-    color: #64748b;
-    margin-bottom: 20px;
-}
-
-/* Financial metric cards */
-
-.metric-card {
-    width: 100%;
-    min-width: 0;
-    background: #ffffff;
-    padding: 18px;
-    border-radius: 16px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-    overflow-wrap: anywhere;
-}
-
-.metric-label {
-    font-size: 13px;
-    color: #64748b;
-    margin-bottom: 10px;
-}
-
-.metric-value {
-    font-size: clamp(19px, 2vw, 28px);
-    font-weight: 750;
-    color: #172033;
-    overflow-wrap: anywhere;
-}
-
-.metric-caption {
-    font-size: 12px;
-    color: #94a3b8;
-    margin-top: 8px;
-}
-
-/* Section headings */
-
-.section-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: #172033;
-    margin: 24px 0 14px;
-}
-
-/* Charts */
-
-[data-testid="stPlotlyChart"] {
-    width: 100%;
-    max-width: 100%;
-}
-
-/* Dataframes */
-
-[data-testid="stDataFrame"] {
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-/* Buttons */
-
-.stButton > button {
-    width: 100%;
-    min-height: 44px;
-    border-radius: 10px;
-}
-
-/* Mobile screens */
-
-@media (max-width: 768px) {
-
-    .block-container {
-        padding: 1rem 0.75rem 3rem;
+        "nav-link-selected": {
+            "background-color": "#2563eb",
+            "color": "#ffffff",
+            "font-weight": "600"
+        }
     }
-
-    .dashboard-title {
-        font-size: 25px;
-    }
-
-    .section-title {
-        font-size: 18px;
-    }
-
-    .metric-card {
-        padding: 14px;
-        margin-bottom: 8px;
-    }
-
-    .metric-value {
-        font-size: 21px;
-    }
-
-    .metric-label {
-        font-size: 12px;
-    }
-
-    .metric-caption {
-        font-size: 11px;
-    }
-
-}
-
-</style>
-""", unsafe_allow_html=True)
+)
 
 # ==========================================
 # INITIALIZE DATABASE
