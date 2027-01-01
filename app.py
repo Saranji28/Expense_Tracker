@@ -36,8 +36,6 @@ st.set_page_config(
     layout="wide"
 )
 
-from streamlit_option_menu import option_menu
-
 st.markdown("<div style='height:20px'></div>",
             unsafe_allow_html=True)
 
