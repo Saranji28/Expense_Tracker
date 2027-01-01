@@ -36,53 +36,6 @@ st.set_page_config(
     layout="wide"
 )
 
-st.markdown("<div style='height:20px'></div>",
-            unsafe_allow_html=True)
-
-menu = option_menu(
-    menu_title=None,
-
-    options=[
-        "Dashboard",
-        "Add Expense",
-        "View Expenses",
-        "Budget Settings"
-    ],
-
-    icons=[
-        "speedometer2",
-        "plus-circle",
-        "receipt",
-        "gear"
-    ],
-
-    orientation="horizontal",
-
-    default_index=0,
-
-    styles={
-        "container": {
-            "padding": "10px",
-            "margin-top": "15px",
-            "margin-bottom": "20px",
-            "background-color": "#ffffff",
-            "border-radius": "12px"
-        },
-
-        "nav-link": {
-            "font-size": "14px",
-            "padding": "12px 16px",
-            "border-radius": "8px",
-            "margin": "2px"
-        },
-
-        "nav-link-selected": {
-            "background-color": "#2563eb",
-            "color": "#ffffff",
-            "font-weight": "600"
-        }
-    }
-)
 
 # ==========================================
 # INITIALIZE DATABASE
