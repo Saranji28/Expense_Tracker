@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from streamlit_option_menu import option_menu
 
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
@@ -35,6 +36,75 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+<style>
+
+/* Mobile-friendly layout */
+
+.block-container {
+    padding-top: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 5rem;
+}
+
+/* Headings */
+
+h1 {
+    font-size: clamp(24px, 5vw, 34px) !important;
+}
+
+/* Buttons */
+
+.stButton > button {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Inputs */
+
+.stTextInput input,
+.stNumberInput input {
+    min-height: 45px;
+    border-radius: 10px;
+}
+
+/* Metric cards */
+
+.metric-card {
+    padding: 16px;
+    border-radius: 14px;
+    min-height: 110px;
+}
+
+/* Mobile screens */
+
+@media (max-width: 640px) {
+
+    .block-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .dashboard-title {
+        font-size: 24px;
+    }
+
+    .metric-value {
+        font-size: 22px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 # ==========================================
 # INITIALIZE DATABASE
@@ -189,14 +259,53 @@ st.sidebar.success(
     f"Logged in as: {username}"
 )
 
-menu = st.sidebar.radio(
-    "Navigation",
-    [
+menu = option_menu(
+    menu_title=None,
+
+    options=[
         "Dashboard",
         "Add Expense",
         "View Expenses",
         "Budget Settings"
-    ]
+    ],
+
+    icons=[
+        "speedometer2",
+        "plus-circle",
+        "receipt",
+        "gear"
+    ],
+
+    menu_icon="wallet2",
+
+    default_index=0,
+
+    orientation="horizontal",
+
+    styles={
+        "container": {
+            "padding": "5px",
+            "background-color": "#ffffff",
+            "border-radius": "12px"
+        },
+
+        "icon": {
+            "color": "#2563eb",
+            "font-size": "18px"
+        },
+
+        "nav-link": {
+            "font-size": "13px",
+            "text-align": "center",
+            "margin": "2px",
+            "border-radius": "10px"
+        },
+
+        "nav-link-selected": {
+            "background-color": "#2563eb",
+            "color": "white"
+        }
+    }
 )
 
 st.sidebar.divider()
